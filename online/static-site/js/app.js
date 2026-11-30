@@ -20,31 +20,8 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));return tr
 function requireLogin(){if(currentUser)return true;showAuthDialog('signin');return false;}
 function showAuthDialog(mode='signin'){
  if(authLoadError){openModal('Supabase 연결을 확인해주세요','<p>Supabase 프로젝트 URL과 공개 키, 이메일 인증 설정을 확인한 뒤 새로고침해주세요.</p>');return;}
- if(!supabaseConfigured){openModal('Supabase 연결 설정이 필요해요', '<p>Supabase 프로젝트를 만든 뒤 <code>js/supabase-config.js</code>에 프로젝트 URL과 공개 publishable/anon 키를 설정해주세요.</p>');return;}
- const signup=mode==='signup';
- openModal(signup?'회원가입':'로그인','<form id="auth-form" data-mode="'+mode+'"><div class="form-fields"><label class="field">이메일<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label class="field">비밀번호<input name="password" type="password" autocomplete="'+(signup?'new-password':'current-password')+'" required minlength="8" maxlength="128"></label></div><p class="form-help">'+(signup?'가입 후 이메일 인증이 필요할 수 있어요.':'Divercity 계정으로 로그인합니다.')+'</p><p class="form-error" id="form-error" role="alert"></p><div class="form-buttons"><button type="button" class="btn" data-action="auth-mode" data-mode="'+(signup?'signin':'signup')+'">'+(signup?'기존 계정 로그인':'회원가입')+'</button><button class="btn primary">'+(signup?'계정 만들기':'로그인')+'</button></div></form>');
-}
-function authMessage(error,signup){
- const message=String(error?.message||'');
- if(/invalid login credentials|email not confirmed/i.test(message))return '이메일 또는 비밀번호를 확인하고, 인증 메일이 왔다면 먼저 인증해주세요.';
- if(/already registered|user already registered/i.test(message))return '이미 가입된 이메일이에요. 로그인해 주세요.';
- if(/password.*(weak|short)|at least/i.test(message))return '비밀번호는 8자 이상으로 입력해주세요.';
- return signup?'회원가입을 완료하지 못했어요. 입력값과 Supabase 설정을 확인해주세요.':'로그인하지 못했어요. 입력값과 Supabase 설정을 확인해주세요.';
-}
-async function submitAuth(form){
- const button=form.querySelector('button.primary');if(button)button.disabled=true;
- try{
-  if(!supabaseClient)supabaseClient=await getSupabaseClient();
-  if(!supabaseClient)throw Error('Supabase 설정이 비어 있습니다.');
-  const values=Object.fromEntries(new FormData(form)),signup=form.dataset.mode==='signup';
-  const result=signup?await supabaseClient.auth.signUp({email:values.email,password:values.password,options:{emailRedirectTo:location.origin}}):await supabaseClient.auth.signInWithPassword({email:values.email,password:values.password});
-  if(result.error)throw result.error;
-  if(signup&&!result.data.session){modal.close();toast('가입 확인 이메일을 보냈어요. 메일의 인증 링크를 눌러주세요.');return;}
-  const user=result.data.user||result.data.session?.user;
-  if(user)applyUser(user);
-  modal.close();toast(signup?'회원가입했어요.':'로그인했어요.');
- }catch(error){const field=form.querySelector('#form-error');if(field)field.textContent=authMessage(error,form.dataset.mode==='signup');}
- finally{if(button&&button.isConnected)button.disabled=false;}
+ const params=new URLSearchParams({next:location.pathname.split('/').pop()+location.search});if(mode==='signup')params.set('mode','signup');
+ location.href='login.html?'+params;
 }
 function applyUser(user){
  currentUser=user||null;USER=currentUser?.id||'classroom-me';
@@ -111,7 +88,6 @@ openModal(post?'글 수정':'새 이야기 쓰기','<form id="post-form" data-id
 document.addEventListener('click',async e=>{const cat=e.target.closest('[data-category]'),tab=e.target.closest('[data-tab]');if(cat){category=cat.dataset.category;render();return;}if(tab){profileTab=tab.dataset.tab;render();return;}const el=e.target.closest('[data-action]');if(!el)return;const action=el.dataset.action,p=state.posts.find(p=>p.id===activeId);
  try{
  if(action==='auth'){if(currentUser)await signOut();else showAuthDialog('signin');return;}
- if(action==='auth-mode'){showAuthDialog(el.dataset.mode);return;}
  if(['write','create-meetup','edit-profile','edit','delete','confirm-delete','likes','saved','join'].includes(action)&&!requireLogin())return;
 if(action==='close')modal.close();
 if(action==='write')writeForm();
@@ -130,7 +106,7 @@ if(['likes','saved','join'].includes(action)){if(action==='join')joinMeetup(p,US
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;listContent();}});
 document.addEventListener('change',e=>{if(e.target.id==='meetup-location'){const [lng,lat]=e.target.value.split(',');const f=e.target.form;f.elements.longitude.value=lng||'';f.elements.latitude.value=lat||'';if(lng)f.elements.place.value=e.target.selectedOptions[0].textContent;}
 if(e.target.id==='sort'){sort=e.target.value;listContent();}if(e.target.id==='post-type'){const data=Object.fromEntries(new FormData(e.target.form));writeForm(data.type,null,data);}});
-document.addEventListener('submit',e=>{e.preventDefault();const form=e.target;if(form.id==='auth-form'){e.stopPropagation();void submitAuth(form);return;}const data=Object.fromEntries(new FormData(form));try{
+document.addEventListener('submit',e=>{e.preventDefault();const form=e.target;const data=Object.fromEntries(new FormData(form));try{
 if(form.id==='extended-profile-form'){
 const nickname=data.nickname.trim();if(!nickname)throw Error('닉네임을 입력해주세요.');state.nickname=nickname;for(const key of ['university','department','bio','languages','interests'])state.profile[key]=data[key].trim();
 state.posts.forEach(p=>{if(p.authorId===USER)p.author=nickname;p.comments.forEach(c=>{if(c.authorId===USER)c.author=nickname;});});const ok=persist();modal.close();render();if(ok)toast('프로필을 저장했어요.');

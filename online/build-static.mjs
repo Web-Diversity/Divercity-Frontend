@@ -19,7 +19,7 @@ if(Boolean(supabaseUrl)!==Boolean(supabaseKey))throw Error('Set both SUPABASE_UR
 await mkdir('dist',{recursive:true});
 await cp('static-site','dist',{recursive:true});
 await writeFile('dist/js/supabase-config.js',`// Generated from local build environment. This file is public in the static site.\nexport const SUPABASE_URL = ${JSON.stringify(supabaseUrl)};\nexport const SUPABASE_PUBLISHABLE_KEY = ${JSON.stringify(supabaseKey)};\n`);
-for(const file of ['index.html','chat.html','js/app.js','js/auth.js','js/supabase-config.js','js/map.js','assets/map-config.json']){
+for(const file of ['index.html','chat.html','js/app.js','js/auth.js','js/auth-service.js','login.html','js/login.js','js/supabase-config.js','js/map.js','assets/map-config.json']){
  const data=await readFile('dist/'+file,'utf8');if(!data.trim())throw Error('Empty asset: '+file);
 }
 console.log('Static site ready: dist (no chat records or private environment files).');
