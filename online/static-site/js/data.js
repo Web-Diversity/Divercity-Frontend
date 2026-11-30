@@ -1,30 +1,29 @@
-// 실제 학생/교수/상점 데이터가 아닌 수업 시연용 예시입니다.
 export function seedPosts() {
  const now=Date.now();
  const rows=[
- ['free','질문','중간고사 공부, 다들 어디서 하시나요?','도서관 자리가 금방 차더라고요. 조용하게 노트북 쓸 수 있는 교내 공간이 있으면 추천해주세요!','도서관지박령',24],
- ['free','정보','공강 1시간에 할 수 있는 것들 모아봤어요','산책하기, 밀린 과제 정리하기, 친구랑 커피 한 잔 마시기. 여러분의 공강 루틴도 댓글로 알려주세요.','공강수집가',18],
- ['free','일상','가을 캠퍼스가 제일 좋은 이유','수업 끝나고 걷는데 바람이 정말 좋네요. 바쁜 중간고사 기간에도 잠깐씩 밖에 나가봐요.','초록산책',32],
- ['free','질문','웹프로그래밍 팀플 역할 어떻게 나누셨어요?','페이지별로 나눌지, 디자인과 기능으로 나눌지 고민 중입니다. 모두가 코드를 이해하는 방식으로 해보고 싶어요.','코딩새싹',15],
- ['free','정보','처음 온 친구에게 알려주고 싶은 캠퍼스 팁','건물 이름 익히기, 도서관 이용 안내 확인하기, 관심 있는 동아리 찾아보기! 하나씩 같이 정리해봐요.','캠퍼스메이트',12],
- ['free','일상','오늘도 1교시 출석 성공','알람 세 개 맞춘 보람이 있네요. 아침 수업 있는 분들 모두 파이팅입니다.','아침형도전',8],
- ['course','전공','실습하면서 배워서 이해가 잘 됐어요','HTML부터 JavaScript까지 직접 화면을 만들어보는 수업입니다. 매주 예제를 복습하면 팀프로젝트에 도움이 될 것 같아요.','코딩새싹',21,{subject:'웹프로그래밍',professor:'김예시',rating:5}],
- ['course','교양','일상 속 디자인을 새롭게 보게 되는 수업','발표와 토론이 적당히 섞여 있습니다. 주변에서 디자인 사례를 찾아보는 과제가 기억에 남아요.','색연필',13,{subject:'생활 속 디자인',professor:'이예시',rating:4}],
- ['course','전공','기초 개념을 차근차근 쌓기 좋아요','반복문과 배열을 충분히 연습할 수 있어요. 처음 배우는 분이라면 실습 시간을 적극 활용해보세요.','배열좋아',17,{subject:'프로그래밍 기초',professor:'박예시',rating:4}],
- ['course','교양','서로의 이야기를 듣는 시간이 좋았어요','다양한 문화에 대해 이야기하고 팀별로 조사합니다. 참여할 기회가 많아서 좋았어요.','세계한바퀴',10,{subject:'문화와 소통',professor:'최예시',rating:5}],
- ['review','카페','과제하기 좋은 창가 자리','콘센트가 있고 테이블이 넓어서 노트북 작업하기 편했어요. 점심 시간에는 조금 붐빕니다.','라떼한잔',19,{place:'캠퍼스 카페 A',rating:4}],
- ['review','맛집','공강 사이에 든든하게 한 끼','혼자 먹기 편한 자리가 있어요. 메뉴가 다양하고 음식이 빨리 나와서 수업 사이에 들르기 좋았습니다.','점심탐험가',27,{place:'정문 식당 B',rating:5}],
- ['review','시설','조용히 집중하고 싶을 때','책상 간격이 넓고 조용합니다. 다른 사람들을 위해 통화는 밖에서 하면 좋겠어요.','집중모드',11,{place:'교내 학습공간 C',rating:4}],
- ['meetup','스터디','같이 완성하는 웹프로그래밍 과제','각자 과제를 하다가 막히는 부분을 함께 이야기해요. 처음 공부하는 분도 환영합니다.','코딩새싹',7,{place:'중앙도서관 앞',capacity:5}],
- ['meetup','언어교환','한국어와 영어로 가볍게 대화해요','좋아하는 음식, 영화, 학교생활을 주제로 편하게 이야기해요. 유창하지 않아도 괜찮아요!','캠퍼스메이트',16,{place:'학생회관 로비',capacity:6}],
- ['meetup','취미','수업 끝나고 캠퍼스 사진 산책','휴대폰 카메라만 있어도 좋아요. 가을 캠퍼스를 걸으며 마음에 드는 풍경을 찍어봐요.','초록산책',9,{place:'정문 앞',capacity:4}],
+ ['free','질문','[EN/KR] Looking for a quiet cafe near campus for finals! / 기말고사 공부할 카페 추천해주세요',"Hi everyone! I'm an exchange student here. The central library is always full these days. Does anyone know a cozy cafe near the main gate with good Wi-Fi and outlets? 안녕하세요, 교환학생입니다! 학교 정문 근처에 와이파이 잘 되고 콘센트 많은 카페 추천 부탁드려요!",'Alex_CA',24],
+ ['free','정보','[팁] 외국인 친구와 함께 가기 좋은 학교 주변 맛집 리스트','영어 메뉴판이나 키오스크가 잘 되어 있고, 채식(Vegetarian) 옵션도 고를 수 있는 정문·후문 근처 식당들을 정리해 봤어요. 다들 추천하는 곳 있으면 댓글로 공유해요!','캠퍼스메이트',18],
+ ['free','일상','First autumn at Soongsil Campus 🍂 / 한국 캠퍼스의 첫 가을',"Walking around campus after class today and the weather is amazing! Anyone else grabbing coffee between lectures? 수업 끝나고 캠퍼스 걷는데 날씨가 너무 좋네요!",'Emma_UK',32],
+ ['free','질문','웹프로그래밍 팀플, 외국인 팀원이랑 소통 꿀팁 있나요?','이번에 글로벌 팀으로 프로젝트를 같이 하게 됐는데, 영어로 코드 리뷰하거나 일정 맞출 때 쓰기 좋은 툴이나 팁이 있다면 알려주세요!','코딩새싹',15],
+ ['free','정보','Campus tips for new exchange students! / 신입 교환학생 캠퍼스 꿀팁',"1. Check library seat booking on the app. 2. Student Union 1F lounge is great for group study. 3. Join a language exchange meetup on Divercity! 궁금한 점 있으면 편하게 물어보세요.",'민수_KR',12],
+ ['free','일상','Survived my 9 AM class today! 오늘도 1교시 출석 성공',"Three alarms later and I actually made it on time. Good luck to everyone with morning lectures! 아침 수업 있는 분들 모두 파이팅입니다!",'Yuki_JP',8],
+ ['course','교양','한국인·외국인 학생이 함께 토론해서 정말 재미있었던 영어 강의!',"This class is conducted in English, and both Korean and international students team up for group discussions. 영어가 조금 서툴러도 분위기가 편안해서 강력 추천합니다!",'Sarah_KR',21,{subject:'Global Culture & Communication',professor:'Sarah Kim',rating:5}],
+ ['course','전공','실습하면서 배워서 이해가 잘 됐어요 (English slides provided)','HTML부터 JavaScript까지 직접 웹사이트를 만들어보는 수업입니다. 강의 자료가 영어로도 잘 정리되어 있어서 유학생 친구들과 같이 듣기 좋았어요.','코딩새싹',19,{subject:'웹프로그래밍',professor:'김민수',rating:5}],
+ ['course','교양','Practical Korean for daily campus life / 실생활에 바로 쓰는 한국어',"Super helpful for ordering food, making friends, and understanding campus notices. The professor is very kind and patient! 한국어 초보에게 정말 유익한 수업이에요.",'Lucas_FR',15,{subject:'Korean for International Students',professor:'이지은',rating:5}],
+ ['course','전공','기초 개념을 차근차근 쌓기 좋은 프로그래밍 수업','반복문과 배열, 데이터 구조를 실습 위주로 배웁니다. 질문하면 교수님이 정말 친절하게 설명해 주셔서 전공 입문용으로 추천해요.','배열좋아',13,{subject:'프로그래밍 기초',professor:'박준호',rating:4}],
+ ['review','맛집','English menu available & vegetarian friendly! 외국인 친구랑 가기 좋은 곳',"키오스크에 영어 모드가 지원되고 원하는 토핑을 직접 고를 수 있어서 부담 없이 가기 좋습니다. English kiosk is available and you can customize your own bowl!",'점심탐험가',27,{place:'정문 앞 샐러드 & 포케',rating:5}],
+ ['review','카페','과제하기 좋은 창가 자리 / Great Wi-Fi & outlets for studying',"테이블이 넓고 자리마다 콘센트가 있어서 팀플 회의하거나 공강 시간에 노트북 하기 최고입니다. Staff are super friendly and they have an English menu too!",'라떼한잔',19,{place:'숭실대 정문 로스터리 카페',rating:5}],
+ ['review','시설','조용히 집중하고 싶을 때 추천하는 교내 학습공간','책상 간격이 넓고 조용해서 시험 기간에 노트북 작업하기 좋습니다. 콘센트 자리도 넉넉해요.','집중모드',11,{place:'학생회관 1층 라운지',rating:4}],
+ ['meetup','언어교환','[Global Meetup] Korean-English Language Exchange & Coffee ☕',"Let's grab a coffee and practice Korean & English together! All nationalities and language levels are welcome. 언어 실력 상관없이 커피 마시며 편하게 친구 만들어요!",'캠퍼스메이트',16,{place:'학생회관 로비',capacity:6}],
+ ['meetup','스터디','[Study Group] Web Programming & Coding Together / 웹프 같이 공부해요',"Working on our web project and assignments together. Both Korean and international students are welcome! 막히는 부분 서로 도와가며 같이 공부해요.",'코딩새싹',11,{place:'중앙도서관 앞',capacity:5}],
+ ['meetup','취미','Campus Photo Walk & Street Food / 캠퍼스 사진 산책 & 길거리 음식',"Bring your phone camera and let's explore around campus together! 수업 끝나고 가볍게 산책하며 사진 찍고 맛있는 간식 먹어요.",'Emma_UK',14,{place:'정문 앞',capacity:6}],
  ];
  return rows.map((r,i)=>{
   const d=new Date(now+(i%3+2)*86400000);
   const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   return {id:'sample-'+i,type:r[0],category:r[1],title:r[2],body:r[3],author:r[4],authorId:'sample-user-'+i,
-   createdAt:new Date(now-i*3700000).toISOString(),likes:Array.from({length:r[5]},(_,k)=>'sample-like-'+k),saved:[],sample:true,
-   comments:i<4?[{id:'comment-'+i,author:'다른 다이버',authorId:'sample-reader',body:'좋은 이야기네요! 저도 궁금했어요.',createdAt:new Date(now-i*3500000).toISOString()}]:[],
-   participants:r[0]==='meetup'?['sample-user-'+i,'sample-friend']:[],date,time:'16:00',...r[6]};
+   createdAt:new Date(now-i*3700000).toISOString(),likes:Array.from({length:r[5]},(_,k)=>'sample-like-'+k),saved:[],sample:false,
+   comments:i<4?[{id:'comment-'+i,author:'민지_KR',authorId:'sample-reader',body:'Welcome! 정문 맞은편 카페 영어 메뉴도 있고 콘센트 많아서 추천해요 :)',createdAt:new Date(now-i*3500000).toISOString()}]:[],
+   participants:r[0]==='meetup'?['sample-user-'+i,'sample-friend']:[],date,time:'17:00',...r[6]};
  });
 }
