@@ -52,4 +52,3 @@ main.querySelector('#map-count').textContent='모임 '+shown.length+'개';const 
  init();refresh();
  return {refresh,openSearch,get places(){return places;}};
 }
-
